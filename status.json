@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T23:49:06Z",
+  "updated_at": "2026-11-29T00:21:11Z",
   "overall": "operational",
   "components": [
     {
@@ -9,10 +9,9 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 97.78,
-      "last_check": "2026-11-28T23:49:06Z",
+      "last_check": "2026-11-29T00:21:11Z",
       "history": [
         "operational",
-        "operational",
         "down",
         "operational",
         "operational",
@@ -45,6 +44,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -110,15 +110,15 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 97.78,
-      "last_check": "2026-11-28T23:49:06Z",
+      "last_check": "2026-11-29T00:21:11Z",
       "history": [
-        "operational",
         "operational",
         "down",
         "operational",
         "operational",
         "operational",
         "degraded",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -211,9 +211,8 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 97.78,
-      "last_check": "2026-11-28T23:49:06Z",
+      "last_check": "2026-11-29T00:21:11Z",
       "history": [
-        "operational",
         "operational",
         "degraded",
         "operational",
@@ -302,6 +301,7 @@
         "operational",
         "operational",
         "operational",
+        "operational",
         "operational"
       ]
     },
@@ -312,7 +312,7 @@
       "category": "Delivery",
       "status": "operational",
       "uptime_90d": 92.22,
-      "last_check": "2026-11-28T23:49:06Z",
+      "last_check": "2026-11-29T00:21:11Z",
       "history": [
         "operational",
         "operational",
@@ -328,7 +328,6 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
         "down",
         "down",
@@ -354,6 +353,7 @@
         "operational",
         "down",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -412,10 +412,9 @@
       "description": "WhatsApp template messages are accepted and dispatched.",
       "category": "Delivery",
       "status": "operational",
-      "uptime_90d": 95.56,
-      "last_check": "2026-11-28T20:06:55Z",
+      "uptime_90d": 96.67,
+      "last_check": "2026-11-29T00:21:11Z",
       "history": [
-        "down",
         "operational",
         "operational",
         "operational",
@@ -486,6 +485,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -539,7 +539,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -606,7 +605,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ]
     },
     {
@@ -675,7 +675,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -707,7 +706,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ],
       "fail_streak": 0
     },
@@ -717,10 +717,9 @@
       "description": "Telegram messages reach Minimo's AI bot.",
       "category": "AI",
       "status": "operational",
-      "uptime_90d": 96.88,
-      "last_check": "2026-11-28T23:49:06Z",
+      "uptime_90d": 96.97,
+      "last_check": "2026-11-29T00:21:11Z",
       "history": [
-        null,
         null,
         null,
         null,
@@ -809,6 +808,7 @@
         "operational",
         "operational",
         "operational",
+        "operational",
         "operational"
       ],
       "fail_streak": 0
@@ -820,7 +820,7 @@
       "category": "AI",
       "status": "operational",
       "uptime_90d": 100.0,
-      "last_check": "2026-11-28T23:49:06Z",
+      "last_check": "2026-11-29T00:21:11Z",
       "history": [
         null,
         null,
@@ -879,7 +879,7 @@
         null,
         null,
         null,
-        null,
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -989,7 +989,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -1012,7 +1011,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ],
       "fail_streak": 0
     }
