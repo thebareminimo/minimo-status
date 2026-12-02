@@ -1054,7 +1054,8 @@
     "2026-11-28": "operational",
     "2026-11-29": "operational",
     "2026-11-30": "operational",
-    "2026-12-01": "operational"
+    "2026-12-01": "operational",
+    "2026-12-02": "operational"
   },
   "ai_telegram": {
     "2026-10-28": "operational",
@@ -1195,6 +1196,7 @@
     "2026-11-28": "operational",
     "2026-11-29": "operational",
     "2026-11-30": "operational",
-    "2026-12-01": "operational"
+    "2026-12-01": "operational",
+    "2026-12-02": "operational"
   }
 }
