@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T23:50:21Z",
+  "updated_at": "2026-12-04T00:26:26Z",
   "overall": "operational",
   "components": [
     {
@@ -9,9 +9,8 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 98.89,
-      "last_check": "2026-12-03T23:50:21Z",
+      "last_check": "2026-12-04T00:26:26Z",
       "history": [
-        "operational",
         "operational",
         "operational",
         "operational",
@@ -100,6 +99,7 @@
         "operational",
         "operational",
         "operational",
+        "operational",
         "operational"
       ]
     },
@@ -110,10 +110,10 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 98.89,
-      "last_check": "2026-12-03T23:50:21Z",
+      "last_check": "2026-12-04T00:26:26Z",
       "history": [
-        "operational",
         "degraded",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -211,7 +211,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 98.89,
-      "last_check": "2026-12-03T23:50:21Z",
+      "last_check": "2026-12-04T00:26:26Z",
       "history": [
         "operational",
         "operational",
@@ -229,8 +229,8 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -312,7 +312,7 @@
       "category": "Delivery",
       "status": "operational",
       "uptime_90d": 92.22,
-      "last_check": "2026-12-03T23:50:21Z",
+      "last_check": "2026-12-04T00:26:26Z",
       "history": [
         "operational",
         "operational",
@@ -323,7 +323,6 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
         "down",
         "down",
@@ -349,6 +348,7 @@
         "operational",
         "down",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -413,10 +413,9 @@
       "category": "Delivery",
       "status": "operational",
       "uptime_90d": 96.67,
-      "last_check": "2026-12-03T20:09:14Z",
+      "last_check": "2026-12-04T00:26:26Z",
       "history": [
         "operational",
-        "operational",
         "down",
         "operational",
         "down",
@@ -481,6 +480,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -534,7 +534,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -606,7 +605,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ]
     },
     {
@@ -670,7 +670,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -707,7 +706,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ],
       "fail_streak": 0
     },
@@ -717,10 +717,9 @@
       "description": "Telegram messages reach Minimo's AI bot.",
       "category": "AI",
       "status": "operational",
-      "uptime_90d": 97.3,
-      "last_check": "2026-12-03T23:50:21Z",
+      "uptime_90d": 97.37,
+      "last_check": "2026-12-04T00:26:26Z",
       "history": [
-        null,
         null,
         null,
         null,
@@ -809,6 +808,7 @@
         "operational",
         "operational",
         "operational",
+        "operational",
         "operational"
       ],
       "fail_streak": 0
@@ -820,7 +820,7 @@
       "category": "AI",
       "status": "operational",
       "uptime_90d": 100.0,
-      "last_check": "2026-12-03T23:50:21Z",
+      "last_check": "2026-12-04T00:26:26Z",
       "history": [
         null,
         null,
@@ -874,7 +874,7 @@
         null,
         null,
         null,
-        null,
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -984,7 +984,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -1012,7 +1011,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ],
       "fail_streak": 0
     }
