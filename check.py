@@ -13,7 +13,7 @@ Probes are grouped into two tiers:
 
   Delivery — deep end-to-end probes (real messages):
   - email:    send a real transactional via Minimo → verify it arrives in a
-              Mailosaur inbox (true end-to-end delivery).
+              Mailpit test inbox (true end-to-end delivery).
   - whatsapp: send the APPROVED UTILITY template `minimo_status_check` through
               Minimo's public API (co25 key), pinned with `sender` to Minimo's own
               Meta-direct number (+34 652 58 43 93, ch17), and confirm Minimo
@@ -49,7 +49,7 @@ Data model (committed to the repo, independent of Minimo):
 
 No third-party deps — stdlib only.
 """
-import json, os, sys, time, base64, hmac, hashlib, urllib.request, urllib.error, datetime
+import json, os, sys, time, base64, hmac, hashlib, urllib.request, urllib.error, urllib.parse, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
@@ -117,7 +117,7 @@ def retry_until_ok(attempt_fn, attempts=3, delay=4.0, backoff=1.0):
     reading was a blip). Only if ALL attempts come back non-operational do we
     report a problem, surfacing the LAST (freshest) observation and how many
     tries it took. This is the same philosophy the email probe already uses
-    (send + retry once, Mailosaur as ground truth) applied to the shallow probes,
+    (send + retry once, the Mailpit inbox as ground truth) applied to the shallow probes,
     so one bad sample never flips a component red.
 
     `attempt_fn` is a zero-arg callable returning (status, detail). `backoff`
@@ -138,52 +138,70 @@ def retry_until_ok(attempt_fn, attempts=3, delay=4.0, backoff=1.0):
     return status, f"{status} on all {attempts} attempts — last: {detail}"
 
 # ---------- probes ----------
-def _poll_mailosaur(server, mkey, addr, poll_secs, interval_start=8.0, interval_max=15.0):
-    """Poll a Mailosaur inbox for a message sent to `addr`. Returns True once it
-    arrives within `poll_secs`, else False. This is the GROUND TRUTH for email
-    delivery — independent of what the send endpoint returned, and of how long it
-    took: a send that lands after a slow SES/Mailosaur hop is still a success.
+def _mailpit_req(method, base, auth, path, timeout=20):
+    return http(method, f"{base}{path}", headers={"Authorization": auth}, timeout=timeout)
 
-    Polls with a gentle backoff (interval_start -> interval_max seconds) so a long
-    window costs few requests, and never sleeps past the deadline."""
-    search_url = f"https://mailosaur.com/api/messages/search?server={server}"
-    auth = "Basic " + base64.b64encode(f"{mkey}:".encode()).decode()
+def _poll_mailpit(base, auth, addr, poll_secs, interval_start=4.0, interval_max=10.0):
+    """Poll the Mailpit test inbox for a message sent to `addr`.
+
+    Returns (state, detail) with state one of:
+      "arrived"      the message is in the inbox (ground truth for delivery);
+      "not_arrived"  Mailpit answered every time it was asked and nothing came;
+      "unreachable"  Mailpit never answered with a usable 200 in the whole window
+                     (down, bad credentials, network): delivery could NOT be
+                     checked, which is different from "the email did not arrive".
+
+    Independent of what the send endpoint returned and of how long it took: a send
+    that lands after a slow SES hop is still a success. Gentle backoff, never
+    sleeps past the deadline. The poll URL is built from a unique per-run address."""
+    q = urllib.parse.quote(f"to:{addr}")
     deadline = time.time() + poll_secs
     interval = interval_start
-    while time.time() < deadline:
-        s, b = http("POST", search_url,
-                    headers={"Authorization": auth, "Content-Type": "application/json"},
-                    body=json.dumps({"sentTo": addr}))
-        try:
-            items = json.loads(b).get("items", []) if s == 200 else []
-        except Exception:
-            items = []
-        if items:
-            return True
+    ok_polls, last_err = 0, ""
+    while True:
+        s, b = _mailpit_req("GET", base, auth, f"/api/v1/search?query={q}")
+        if s == 200:
+            try:
+                j = json.loads(b)
+                ok_polls += 1
+                if j.get("messages"):
+                    return "arrived", f"{ok_polls} polls"
+            except Exception:
+                last_err = "unparseable response"
+        else:
+            last_err = f"HTTP {s}" if s else "connection error"
         remaining = deadline - time.time()
         if remaining <= 0:
             break
         time.sleep(min(interval, max(1.0, remaining)))
         interval = min(interval_max, interval + 2.0)
-    return False
+    if ok_polls == 0:
+        return "unreachable", last_err or "no response"
+    return "not_arrived", f"{ok_polls} polls"
 
-def _email_attempt(api_key, server, mkey, uid, tag, poll_secs, send_timeout):
-    """One send + verify. Returns (ok: bool, detail: str).
+def _mailpit_cleanup(base, auth, addr):
+    """Best effort: delete this run's probe message so the inbox stays quiet."""
+    q = urllib.parse.quote(f"to:{addr}")
+    _mailpit_req("DELETE", base, auth, f"/api/v1/search?query={q}")
 
-    Mailosaur is the GROUND TRUTH for this probe. The send POST to
-    app.minimo.it/api/transactionals can take a long time to RETURN — or even
-    read-time-out (HTTP 0) or 5xx at a gateway — while the send actually
-    COMPLETED server-side and the probe email lands (real customer email keeps
-    flowing throughout). So the send response is NEVER allowed on its own to
-    declare the component down: whatever the POST returns, we poll Mailosaur over
-    a long window and, if the canary email physically ARRIVES, the component is
-    UP. A failure is reported only when the email never shows up within the
-    window — the one signal that actually means "email didn't go out"."""
-    addr = f"status-email-{tag}.{server}@mailosaur.net"
+def _email_attempt(api_key, base, auth, uid, tag, poll_secs, send_timeout):
+    """One send + verify. Returns (kind, detail) with kind one of
+    "delivered" | "not_delivered" | "unverified".
+
+    The Mailpit inbox is the GROUND TRUTH for this probe. The send POST to
+    app.minimo.it/api/transactionals can take a long time to RETURN, or even
+    read-time-out (HTTP 0) or 5xx at a gateway, while the send actually COMPLETED
+    server-side and the probe email lands (2026-09-17: the route answers past 30 s
+    even though the mail goes out). So the send response is NEVER allowed on its own
+    to declare the component down: whatever the POST returns, we poll the inbox over
+    a long window and, if the canary email physically ARRIVES, the component is UP.
+    A failure is reported only when the email never shows up within the window.
+
+    "unverified" means Mailpit itself could not be queried during the whole window:
+    that is a problem of the probe, not proof that Minimo's email is broken, so the
+    caller must not call it "email not delivered"."""
+    addr = f"status-probe-{tag}@inbox.sendflows.io"
     t0 = time.time()
-    # send_timeout defaults to 120s (was 60s): give the endpoint plenty of room to
-    # return before we stop waiting on the response — but even a timeout here is
-    # not a failure on its own, delivery below is what decides.
     st, body = http("POST", "https://app.minimo.it/api/transactionals",
                     headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
                     body=json.dumps({"recipient": addr, "uid": uid}), timeout=send_timeout)
@@ -192,50 +210,65 @@ def _email_attempt(api_key, server, mkey, uid, tag, poll_secs, send_timeout):
         sent = json.loads(body).get("sent") if st == 200 else None
     except Exception:
         sent = None
-    # Delivery is the real signal. Poll Mailosaur regardless of what the send
-    # response was — slow/timed-out/5xx send + email that still arrives = UP.
-    if _poll_mailosaur(server, mkey, addr, poll_secs):
-        return True, f"delivered in Mailosaur (send HTTP {st} in {send_dt:.0f}s)"
-    # Email did NOT arrive within the long window → now explain why it failed.
+    state, pdetail = _poll_mailpit(base, auth, addr, poll_secs)
+    if state == "arrived":
+        _mailpit_cleanup(base, auth, addr)
+        return "delivered", f"delivered in the test inbox (send HTTP {st} in {send_dt:.0f}s)"
+    if state == "unreachable":
+        # Not an email failure by itself. A definitive send rejection (4xx, sent:false)
+        # is still a failure: the request was refused, no email can be in flight.
+        send_desc = f"send HTTP {st} in {send_dt:.0f}s"
+        if 400 <= st < 500 or sent in (False, 0):
+            return "not_delivered", f"{send_desc}, sent={sent}: {body[:120]} (test inbox unreachable: {pdetail})"
+        if st == 200 and sent not in (False, 0):
+            return "unverified", f"send accepted ({send_desc}) but the test inbox (Mailpit) was unreachable ({pdetail}), delivery not verified"
+        return "unverified", f"{send_desc} and the test inbox (Mailpit) was unreachable ({pdetail}), cannot tell if the email went out"
+    # Mailpit answered, the email did NOT arrive within the window → explain why.
     if st == 0:
-        return False, f"send timed out ({send_dt:.0f}s, {body[:80]}) AND email not received within {poll_secs}s"
+        return "not_delivered", f"send timed out ({send_dt:.0f}s, {body[:80]}) AND email not received within {poll_secs}s"
     if st != 200:
-        return False, f"send HTTP {st} ({send_dt:.0f}s): {body[:120]} AND email not received within {poll_secs}s"
+        return "not_delivered", f"send HTTP {st} ({send_dt:.0f}s): {body[:120]} AND email not received within {poll_secs}s"
     if sent in (False, 0):
-        return False, f"API returned sent:false AND email not received within {poll_secs}s"
-    return False, f"not received within {poll_secs}s (send {st} in {send_dt:.0f}s)"
+        return "not_delivered", f"API returned sent:false AND email not received within {poll_secs}s"
+    return "not_delivered", f"not received within {poll_secs}s (send {st} in {send_dt:.0f}s)"
 
 def probe_email():
     api_key = env("MINIMO_PROD_API_KEY", required=True)
-    server  = env("MAILOSAUR_SERVER_ID", required=True)
-    mkey    = env("MAILOSAUR_APIKEY", required=True)
+    mp_user = env("MAILPIT_USER", required=True)
+    mp_pass = env("MAILPIT_PASSWORD", required=True)
+    base    = env("MAILPIT_URL", "https://inbox.sendflows.io").rstrip("/")
+    auth    = "Basic " + base64.b64encode(f"{mp_user}:{mp_pass}".encode()).decode()
     uid     = env("TRANSACTIONAL_TEST_UID_PROD", required=True)
     run_id  = env("GITHUB_RUN_ID", str(int(time.time())))
-    # Long delivery window (was 150/120s). Mailosaur is the ground truth and a
-    # slow SES/Mailosaur hop or a slow send RESPONSE is a false alarm, so we wait
-    # up to ~300s for the email to actually arrive before giving up on an attempt.
+    run_att = env("GITHUB_RUN_ATTEMPT", "1")
+    # Long delivery window: the inbox is the ground truth and a slow SES hop or a
+    # slow send RESPONSE is a false alarm, so we wait up to ~300s for the email to
+    # actually arrive before giving up on an attempt.
     poll        = int(env("EMAIL_POLL_SECS", "300"))
     retry_poll  = int(env("EMAIL_RETRY_POLL_SECS", "240"))
-    send_to     = int(env("EMAIL_SEND_TIMEOUT", "120"))   # send-response timeout (was 60)
+    send_to     = int(env("EMAIL_SEND_TIMEOUT", "120"))   # send-response timeout
     attempts    = max(1, int(env("EMAIL_ATTEMPTS", "2"))) # 2-3 full send+verify cycles
     delay       = float(env("EMAIL_RETRY_DELAY", "10"))
-    # Retry-then-confirm, delivery-based — same philosophy as the shallow probes'
-    # retry_until_ok, but the confirmation here is "did the canary email ARRIVE?".
-    # Each attempt sends a fresh probe email and waits a long window for it. We only
-    # flip the component red when the email fails to arrive across EVERY attempt; a
-    # single slow/timed-out send never marks email down. A genuine outage (email
-    # truly not going out) still confirms within one run.
-    details = []
+    # Retry-then-confirm, delivery-based: each attempt sends a fresh probe email and
+    # waits a long window for it. The component goes red only when the email fails to
+    # arrive across EVERY attempt while the inbox answered; a single slow/timed-out
+    # send never marks email down. If Mailpit itself is unreachable on every attempt
+    # the result is `degraded` ("delivery not verified"), never "email not delivered".
+    details, kinds = [], []
     for i in range(1, attempts + 1):
         window = poll if i == 1 else retry_poll
-        ok, detail = _email_attempt(api_key, server, mkey, uid, f"{run_id}-{i}", window, send_to)
-        if ok:
+        kind, detail = _email_attempt(api_key, base, auth, uid, f"{run_id}-{run_att}-{i}", window, send_to)
+        if kind == "delivered":
             if i == 1:
                 return "operational", detail
             return "operational", f"delivered on attempt {i}/{attempts} ({detail})"
+        kinds.append(kind)
         details.append(f"attempt{i}: {detail}")
         if i < attempts:
             time.sleep(delay)
+    if all(k == "unverified" for k in kinds):
+        print("::warning::status probe: the Mailpit test inbox is unreachable, email delivery could not be verified", file=sys.stderr)
+        return "degraded", "delivery could not be verified (the probe's test inbox is unreachable): " + "; ".join(details)
     return "down", f"email not delivered across {attempts} attempts — " + "; ".join(details)
 
 def _whatsapp_attempt():
@@ -840,8 +873,16 @@ def main():
              # hourly cron / manual run (PROBE_FORMS). Off by default.
              "forms": truthy(env("PROBE_FORMS", "false"))}
 
+    # Test runs from a branch: PROBE_ONLY=email,... limits the run to those probes
+    # (the others are not run at all), STATUS_DRY_RUN=true writes nothing to
+    # status.json / history.json (the result goes to the log and the job summary).
+    only = {x.strip() for x in env("PROBE_ONLY", "").split(",") if x.strip()}
+    dry_run = truthy(env("STATUS_DRY_RUN", "false"))
+
     comps_out, overall, failures, alerts = [], "operational", [], []
     for cid, name, desc, probe, category in COMPONENTS:
+        if only and cid not in only:
+            continue
         if gates.get(cid, True):
             status, detail = probe()
             if status == "skip":
@@ -893,8 +934,11 @@ def main():
 
     status_doc = {"updated_at": now_iso, "overall": overall,
                   "components": comps_out, "incidents": incidents}
-    with open(STATUS_FILE, "w") as f: json.dump(status_doc, f, indent=2)
-    with open(HISTORY_FILE, "w") as f: json.dump(history, f, indent=2)
+    if dry_run:
+        print("DRY RUN: status.json and history.json NOT written")
+    else:
+        with open(STATUS_FILE, "w") as f: json.dump(status_doc, f, indent=2)
+        with open(HISTORY_FILE, "w") as f: json.dump(history, f, indent=2)
 
     # outputs for the workflow (notify only on failure)
     gh_out = os.environ.get("GITHUB_OUTPUT")
@@ -903,7 +947,7 @@ def main():
             f.write(f"overall={overall}\n")
             # Only main alerts: a test run dispatched on a branch must never page.
             on_main = os.environ.get("GITHUB_REF", "refs/heads/main") == "refs/heads/main"
-            f.write(f"failed={'true' if alerts and on_main else 'false'}\n")
+            f.write(f"failed={'true' if alerts and on_main and not dry_run else 'false'}\n")
             f.write("summary=" + " | ".join(alerts).replace("\n", " ")[:300] + "\n")
     print(f"OVERALL: {overall}")
     # never fail the job on a probe-down (we still want status.json committed);

@@ -15,7 +15,7 @@ check.py every 15 min:                                     index.html  ← fetch
     • webapp → app.minimo.it serving
     • auth   → Supabase /auth/v1/health
   Delivery (deep, real messages):
-    • email    → send transactional → verify on Mailosaur
+    • email    → send transactional → verify in the Mailpit test inbox
     • whatsapp → send an approved UTILITY template on BeautyGo's active account (every 4h) → accepted
         │  folds results into ↓
         └──────────────► status.json + data/history.json  ──(commit)──► published
@@ -66,7 +66,7 @@ check.py every 15 min:                                     index.html  ← fetch
 
 **Delivery** (deep end-to-end — real messages):
 - **Email** — real end-to-end: send via `app.minimo.it/api/transactionals` to a
-  Mailosaur inbox, confirm arrival. True delivery, not just an API 200.
+  Mailpit inbox (inbox.sendflows.io), confirm arrival. True delivery, not just an API 200.
 - **WhatsApp** — send an approved UTILITY template via `api.minimo.it/public/v1/templates/whatsapp/send`
   to a test number and confirms the send is **accepted** (whole auth→template→dispatch
   pipeline). Then, without re-sending, it reads the message back through the public
@@ -200,7 +200,7 @@ message, wait for Mo's reply).
 
 ## Secrets (GitHub → repo settings → Secrets)
 Reused from `web-app-v2`'s existing `transactional-prod-test` action:
-`MINIMO_PROD_API_KEY`, `MAILOSAUR_SERVER_ID`, `MAILOSAUR_APIKEY`,
+`MINIMO_PROD_API_KEY`, `MAILPIT_URL`, `MAILPIT_USER`, `MAILPIT_PASSWORD` (the self-hosted test inbox, replaced Mailosaur 2026-12-08),
 `TRANSACTIONAL_TEST_UID_PROD`, `TELEGRAM_BOT_TOKEN`,
 `TRANSACTIONAL_TEST_TELEGRAM_CHANNEL`. Optional: `WHATSAPP_TEST_RECIPIENT`
 (defaults to the Andrea test number).
