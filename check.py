@@ -783,10 +783,34 @@ def _http_up(url, headers=None, ok=None, timeout=15, slow=5.0):
         return "degraded", f"slow — HTTP {st} in {dt:.2f}s"
     return "operational", f"HTTP {st} in {dt:.2f}s"
 
+def _ready_attempt(url, timeout=10):
+    """GET /ready (public, no auth): 200 only if the backend's SELECT 1 on the DB
+    succeeds within its own 3 s limit, 503 otherwise. A DB that does not answer is a
+    real outage even while /alive (which never touches the DB) stays green, so a
+    failure here is `down`, worded apart from "unreachable"."""
+    t = time.time()
+    st, body = http("GET", url, timeout=timeout)
+    dt = time.time() - t
+    if st == 200:
+        return "operational", f"/ready HTTP 200 in {dt:.2f}s (database answers)"
+    why = f"no answer in {dt:.0f}s: {body[:80]}" if st == 0 else f"HTTP {st} in {dt:.2f}s"
+    return "down", f"database not ready (/ready {why})"
+
 def probe_api():
-    # /docs is a genuinely-200 liveness route (root 404s, health needs auth).
+    # Liveness: /docs is a genuinely-200 route (root 404s, health needs auth).
     # Retry-then-confirm so one slow/timed-out sample never flips the component.
-    return retry_until_ok(lambda: _http_up(env("API_HEALTH_URL", "https://api.minimo.it/docs")))
+    alive = retry_until_ok(lambda: _http_up(env("API_HEALTH_URL", "https://api.minimo.it/docs")))
+    if alive[0] == "down":
+        return "down", f"api unreachable: {alive[1]}"
+    # Readiness: /alive never touches the DB (8 Dec 2026: backendProd ran 1h35m with
+    # no DB queries and the page stayed green). Operational only if /ready answers 200
+    # too; one retry after 20 s so a blip does not paint the page red.
+    ready = retry_until_ok(lambda: _ready_attempt(env("API_READY_URL", "https://api.minimo.it/ready")),
+                           attempts=2, delay=20.0)
+    if ready[0] != "operational":
+        return ready
+    status = alive[0]  # operational, or degraded if the liveness route was slow
+    return status, f"{alive[1]}; {ready[1]}"
 
 def probe_webapp():
     # Unauthenticated root 307-redirects to /api/auth/signin (→200): a served
