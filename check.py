@@ -878,6 +878,10 @@ def main():
     # status.json / history.json (the result goes to the log and the job summary).
     only = {x.strip() for x in env("PROBE_ONLY", "").split(",") if x.strip()}
     dry_run = truthy(env("STATUS_DRY_RUN", "false"))
+    if only and not dry_run:
+        # A partial run that writes status.json would drop the other components from the page.
+        print("PROBE_ONLY ignored: it only applies together with STATUS_DRY_RUN")
+        only = set()
 
     comps_out, overall, failures, alerts = [], "operational", [], []
     for cid, name, desc, probe, category in COMPONENTS:
