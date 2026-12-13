@@ -205,7 +205,7 @@
     "2026-12-10": "operational",
     "2026-12-11": "operational",
     "2026-12-12": "operational",
-    "2026-12-13": "operational"
+    "2026-12-13": "down"
   },
   "whatsapp": {
     "2026-08-19": "operational",
@@ -621,7 +621,7 @@
     "2026-12-10": "operational",
     "2026-12-11": "operational",
     "2026-12-12": "down",
-    "2026-12-13": "operational"
+    "2026-12-13": "down"
   },
   "webapp": {
     "2026-08-21": "operational",
@@ -1219,7 +1219,7 @@
     "2026-12-10": "operational",
     "2026-12-11": "operational",
     "2026-12-12": "operational",
-    "2026-12-13": "operational"
+    "2026-12-13": "down"
   },
   "ai_whatsapp": {
     "2026-10-28": "operational",
