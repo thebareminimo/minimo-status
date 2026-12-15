@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T23:49:39Z",
+  "updated_at": "2026-12-15T00:22:48Z",
   "overall": "operational",
   "components": [
     {
@@ -9,7 +9,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 95.56,
-      "last_check": "2026-12-14T23:49:39Z",
+      "last_check": "2026-12-15T00:22:48Z",
       "history": [
         "operational",
         "operational",
@@ -27,7 +27,6 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
         "operational",
         "operational",
@@ -100,7 +99,8 @@
         "operational",
         "down",
         "down",
-        "down"
+        "down",
+        "operational"
       ]
     },
     {
@@ -110,7 +110,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 100.0,
-      "last_check": "2026-12-14T23:49:39Z",
+      "last_check": "2026-12-15T00:22:48Z",
       "history": [
         "operational",
         "operational",
@@ -211,14 +211,13 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 97.78,
-      "last_check": "2026-12-14T23:49:39Z",
+      "last_check": "2026-12-15T00:22:48Z",
       "history": [
         "operational",
         "operational",
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
         "operational",
         "operational",
@@ -297,6 +296,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -311,11 +311,10 @@
       "description": "Transactional email is sent and delivered end-to-end.",
       "category": "Delivery",
       "status": "operational",
-      "uptime_90d": 91.11,
-      "last_check": "2026-12-14T23:49:39Z",
+      "uptime_90d": 92.22,
+      "last_check": "2026-12-15T00:22:48Z",
       "history": [
         "down",
-        "down",
         "operational",
         "operational",
         "operational",
@@ -403,6 +402,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational"
       ]
     },
@@ -413,7 +413,7 @@
       "category": "Delivery",
       "status": "operational",
       "uptime_90d": 98.89,
-      "last_check": "2026-12-14T20:08:31Z",
+      "last_check": "2026-12-15T00:22:48Z",
       "history": [
         "operational",
         "operational",
@@ -468,8 +468,8 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -523,7 +523,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -606,7 +605,8 @@
         "operational",
         "operational",
         "operational",
-        "down"
+        "down",
+        null
       ]
     },
     {
@@ -659,7 +659,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -707,7 +706,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ],
       "fail_streak": 0
     },
@@ -717,10 +717,9 @@
       "description": "Telegram messages reach Minimo's AI bot.",
       "category": "AI",
       "status": "operational",
-      "uptime_90d": 97.92,
-      "last_check": "2026-12-14T23:49:39Z",
+      "uptime_90d": 97.96,
+      "last_check": "2026-12-15T00:22:48Z",
       "history": [
-        null,
         null,
         null,
         null,
@@ -771,6 +770,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -819,10 +819,9 @@
       "description": "Slack events reach Minimo's AI app.",
       "category": "AI",
       "status": "operational",
-      "uptime_90d": 97.92,
-      "last_check": "2026-12-14T23:49:39Z",
+      "uptime_90d": 97.96,
+      "last_check": "2026-12-15T00:22:48Z",
       "history": [
-        null,
         null,
         null,
         null,
@@ -911,6 +910,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational"
       ]
     },
@@ -973,7 +973,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -1012,7 +1011,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ],
       "fail_streak": 0
     }
