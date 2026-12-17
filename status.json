@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T00:22:38Z",
+  "updated_at": "2026-12-17T00:34:45Z",
   "overall": "operational",
   "components": [
     {
@@ -9,7 +9,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 95.56,
-      "last_check": "2026-12-17T00:22:38Z",
+      "last_check": "2026-12-17T00:34:45Z",
       "history": [
         "operational",
         "operational",
@@ -110,7 +110,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 100.0,
-      "last_check": "2026-12-17T00:22:38Z",
+      "last_check": "2026-12-17T00:34:45Z",
       "history": [
         "operational",
         "operational",
@@ -211,7 +211,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 97.78,
-      "last_check": "2026-12-17T00:22:38Z",
+      "last_check": "2026-12-17T00:34:45Z",
       "history": [
         "operational",
         "operational",
@@ -312,7 +312,7 @@
       "category": "Delivery",
       "status": "operational",
       "uptime_90d": 93.33,
-      "last_check": "2026-12-17T00:22:38Z",
+      "last_check": "2026-12-17T00:34:45Z",
       "history": [
         "operational",
         "operational",
@@ -514,8 +514,8 @@
       "description": "The AI assistant retrieves its knowledge base and replies.",
       "category": "AI",
       "status": "operational",
-      "uptime_90d": 95.29,
-      "last_check": "2026-12-16T23:19:24Z",
+      "uptime_90d": 95.35,
+      "last_check": "2026-12-17T00:34:45Z",
       "history": [
         null,
         null,
@@ -606,7 +606,7 @@
         "down",
         "operational",
         "operational",
-        null
+        "operational"
       ]
     },
     {
@@ -718,7 +718,7 @@
       "category": "AI",
       "status": "operational",
       "uptime_90d": 98.04,
-      "last_check": "2026-12-17T00:22:38Z",
+      "last_check": "2026-12-17T00:34:45Z",
       "history": [
         null,
         null,
@@ -820,7 +820,7 @@
       "category": "AI",
       "status": "operational",
       "uptime_90d": 98.04,
-      "last_check": "2026-12-17T00:22:38Z",
+      "last_check": "2026-12-17T00:34:45Z",
       "history": [
         null,
         null,
@@ -921,7 +921,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 100.0,
-      "last_check": "2026-12-16T23:19:24Z",
+      "last_check": "2026-12-17T00:34:45Z",
       "history": [
         null,
         null,
@@ -1012,7 +1012,7 @@
         "operational",
         "operational",
         "operational",
-        null
+        "operational"
       ],
       "fail_streak": 0
     }
