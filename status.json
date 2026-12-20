@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T23:48:52Z",
+  "updated_at": "2026-12-20T00:17:29Z",
   "overall": "operational",
   "components": [
     {
@@ -9,7 +9,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 95.56,
-      "last_check": "2026-12-19T23:48:52Z",
+      "last_check": "2026-12-20T00:17:29Z",
       "history": [
         "operational",
         "operational",
@@ -22,7 +22,6 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
         "operational",
         "operational",
@@ -96,6 +95,7 @@
         "down",
         "down",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -110,7 +110,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 100.0,
-      "last_check": "2026-12-19T23:48:52Z",
+      "last_check": "2026-12-20T00:17:29Z",
       "history": [
         "operational",
         "operational",
@@ -211,9 +211,8 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 97.78,
-      "last_check": "2026-12-19T23:48:52Z",
+      "last_check": "2026-12-20T00:17:29Z",
       "history": [
-        "operational",
         "down",
         "operational",
         "operational",
@@ -292,6 +291,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -312,12 +312,11 @@
       "category": "Delivery",
       "status": "operational",
       "uptime_90d": 93.33,
-      "last_check": "2026-12-19T23:48:52Z",
+      "last_check": "2026-12-20T00:17:29Z",
       "history": [
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
         "operational",
         "operational",
@@ -398,6 +397,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -413,7 +413,7 @@
       "category": "Delivery",
       "status": "operational",
       "uptime_90d": 98.89,
-      "last_check": "2026-12-19T20:06:03Z",
+      "last_check": "2026-12-20T00:17:29Z",
       "history": [
         "operational",
         "operational",
@@ -463,8 +463,8 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -518,7 +518,6 @@
       "last_check": "2026-12-19T23:19:48Z",
       "history": [
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -606,7 +605,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ]
     },
     {
@@ -654,7 +654,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -707,7 +706,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ],
       "fail_streak": 0
     },
@@ -717,10 +717,9 @@
       "description": "Telegram messages reach Minimo's AI bot.",
       "category": "AI",
       "status": "operational",
-      "uptime_90d": 98.11,
-      "last_check": "2026-12-19T23:48:52Z",
+      "uptime_90d": 98.15,
+      "last_check": "2026-12-20T00:17:29Z",
       "history": [
-        null,
         null,
         null,
         null,
@@ -766,6 +765,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -819,10 +819,9 @@
       "description": "Slack events reach Minimo's AI app.",
       "category": "AI",
       "status": "operational",
-      "uptime_90d": 98.11,
-      "last_check": "2026-12-19T23:48:52Z",
+      "uptime_90d": 98.15,
+      "last_check": "2026-12-20T00:17:29Z",
       "history": [
-        null,
         null,
         null,
         null,
@@ -906,6 +905,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -968,7 +968,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -1012,7 +1011,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ],
       "fail_streak": 0
     }
