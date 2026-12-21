@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T23:51:06Z",
+  "updated_at": "2026-12-21T00:18:08Z",
   "overall": "operational",
   "components": [
     {
@@ -9,7 +9,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 95.56,
-      "last_check": "2026-12-20T23:51:06Z",
+      "last_check": "2026-12-21T00:18:08Z",
       "history": [
         "operational",
         "operational",
@@ -21,7 +21,6 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
         "operational",
         "operational",
@@ -95,6 +94,7 @@
         "down",
         "down",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -110,7 +110,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 100.0,
-      "last_check": "2026-12-20T23:51:06Z",
+      "last_check": "2026-12-21T00:18:08Z",
       "history": [
         "operational",
         "operational",
@@ -210,10 +210,9 @@
       "description": "Login / session service (Supabase) is up.",
       "category": "Core services",
       "status": "operational",
-      "uptime_90d": 97.78,
-      "last_check": "2026-12-20T23:51:06Z",
+      "uptime_90d": 98.89,
+      "last_check": "2026-12-21T00:18:08Z",
       "history": [
-        "down",
         "operational",
         "operational",
         "operational",
@@ -291,6 +290,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -312,11 +312,10 @@
       "category": "Delivery",
       "status": "operational",
       "uptime_90d": 93.33,
-      "last_check": "2026-12-20T23:51:06Z",
+      "last_check": "2026-12-21T00:18:08Z",
       "history": [
         "operational",
         "operational",
-        "operational",
         "down",
         "operational",
         "operational",
@@ -397,6 +396,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -413,7 +413,7 @@
       "category": "Delivery",
       "status": "operational",
       "uptime_90d": 98.89,
-      "last_check": "2026-12-20T20:08:01Z",
+      "last_check": "2026-12-21T00:18:08Z",
       "history": [
         "operational",
         "operational",
@@ -462,8 +462,8 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -517,7 +517,6 @@
       "uptime_90d": 95.51,
       "last_check": "2026-12-20T23:20:13Z",
       "history": [
-        null,
         "operational",
         "operational",
         "operational",
@@ -606,7 +605,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ]
     },
     {
@@ -653,7 +653,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -707,7 +706,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ],
       "fail_streak": 0
     },
@@ -717,10 +717,9 @@
       "description": "Telegram messages reach Minimo's AI bot.",
       "category": "AI",
       "status": "operational",
-      "uptime_90d": 98.15,
-      "last_check": "2026-12-20T23:51:06Z",
+      "uptime_90d": 98.18,
+      "last_check": "2026-12-21T00:18:08Z",
       "history": [
-        null,
         null,
         null,
         null,
@@ -765,6 +764,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -819,10 +819,9 @@
       "description": "Slack events reach Minimo's AI app.",
       "category": "AI",
       "status": "operational",
-      "uptime_90d": 98.15,
-      "last_check": "2026-12-20T23:51:06Z",
+      "uptime_90d": 98.18,
+      "last_check": "2026-12-21T00:18:08Z",
       "history": [
-        null,
         null,
         null,
         null,
@@ -905,6 +904,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -967,7 +967,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -1012,7 +1011,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ],
       "fail_streak": 0
     }
