@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T23:49:06Z",
+  "updated_at": "2026-12-25T00:16:54Z",
   "overall": "operational",
   "components": [
     {
@@ -9,7 +9,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 95.56,
-      "last_check": "2026-12-24T23:49:06Z",
+      "last_check": "2026-12-25T00:16:54Z",
       "history": [
         "operational",
         "operational",
@@ -17,7 +17,6 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
         "operational",
         "operational",
@@ -91,6 +90,7 @@
         "down",
         "down",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -110,7 +110,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 100.0,
-      "last_check": "2026-12-24T23:49:06Z",
+      "last_check": "2026-12-25T00:16:54Z",
       "history": [
         "operational",
         "operational",
@@ -211,7 +211,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 98.89,
-      "last_check": "2026-12-24T23:49:06Z",
+      "last_check": "2026-12-25T00:16:54Z",
       "history": [
         "operational",
         "operational",
@@ -285,8 +285,8 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -312,7 +312,7 @@
       "category": "Delivery",
       "status": "operational",
       "uptime_90d": 94.44,
-      "last_check": "2026-12-24T23:49:06Z",
+      "last_check": "2026-12-25T00:16:54Z",
       "history": [
         "operational",
         "operational",
@@ -320,7 +320,6 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
         "operational",
         "operational",
@@ -393,6 +392,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -413,7 +413,7 @@
       "category": "Delivery",
       "status": "operational",
       "uptime_90d": 98.89,
-      "last_check": "2026-12-24T20:06:17Z",
+      "last_check": "2026-12-25T00:16:54Z",
       "history": [
         "operational",
         "operational",
@@ -458,8 +458,8 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -514,7 +514,7 @@
       "description": "The AI assistant retrieves its knowledge base and replies.",
       "category": "AI",
       "status": "operational",
-      "uptime_90d": 94.44,
+      "uptime_90d": 94.38,
       "last_check": "2026-12-24T23:19:29Z",
       "history": [
         "operational",
@@ -523,7 +523,6 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
         "operational",
         "operational",
@@ -606,7 +605,8 @@
         "operational",
         "operational",
         "down",
-        "operational"
+        "operational",
+        null
       ]
     },
     {
@@ -649,7 +649,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -707,7 +706,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ],
       "fail_streak": 0
     },
@@ -717,10 +717,9 @@
       "description": "Telegram messages reach Minimo's AI bot.",
       "category": "AI",
       "status": "operational",
-      "uptime_90d": 98.28,
-      "last_check": "2026-12-24T23:49:06Z",
+      "uptime_90d": 98.31,
+      "last_check": "2026-12-25T00:16:54Z",
       "history": [
-        null,
         null,
         null,
         null,
@@ -761,6 +760,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -819,10 +819,9 @@
       "description": "Slack events reach Minimo's AI app.",
       "category": "AI",
       "status": "operational",
-      "uptime_90d": 98.28,
-      "last_check": "2026-12-24T23:49:06Z",
+      "uptime_90d": 98.31,
+      "last_check": "2026-12-25T00:16:54Z",
       "history": [
-        null,
         null,
         null,
         null,
@@ -901,6 +900,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -963,7 +963,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -1012,7 +1011,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ],
       "fail_streak": 0
     }
