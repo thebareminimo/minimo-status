@@ -1192,7 +1192,8 @@
     "2026-12-21": "operational",
     "2026-12-22": "operational",
     "2026-12-23": "down",
-    "2026-12-24": "operational"
+    "2026-12-24": "operational",
+    "2026-12-25": "operational"
   },
   "ai_telegram": {
     "2026-10-28": "operational",
@@ -1425,6 +1426,7 @@
     "2026-12-21": "operational",
     "2026-12-22": "operational",
     "2026-12-23": "operational",
-    "2026-12-24": "operational"
+    "2026-12-24": "operational",
+    "2026-12-25": "operational"
   }
 }
