@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T23:48:56Z",
+  "updated_at": "2027-01-01T00:19:05Z",
   "overall": "operational",
   "components": [
     {
@@ -8,10 +8,9 @@
       "description": "Minimo's public API responds.",
       "category": "Core services",
       "status": "operational",
-      "uptime_90d": 95.56,
-      "last_check": "2026-12-31T23:48:56Z",
+      "uptime_90d": 96.67,
+      "last_check": "2027-01-01T00:19:05Z",
       "history": [
-        "down",
         "operational",
         "operational",
         "operational",
@@ -84,6 +83,7 @@
         "down",
         "down",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -110,7 +110,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 100.0,
-      "last_check": "2026-12-31T23:48:56Z",
+      "last_check": "2027-01-01T00:19:05Z",
       "history": [
         "operational",
         "operational",
@@ -211,7 +211,7 @@
       "category": "Core services",
       "status": "operational",
       "uptime_90d": 98.89,
-      "last_check": "2026-12-31T23:48:56Z",
+      "last_check": "2027-01-01T00:19:05Z",
       "history": [
         "operational",
         "operational",
@@ -278,8 +278,8 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -311,10 +311,9 @@
       "description": "Transactional email is sent and delivered end-to-end.",
       "category": "Delivery",
       "status": "operational",
-      "uptime_90d": 94.44,
-      "last_check": "2026-12-31T23:48:56Z",
+      "uptime_90d": 95.56,
+      "last_check": "2027-01-01T00:19:05Z",
       "history": [
-        "down",
         "operational",
         "operational",
         "operational",
@@ -386,6 +385,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -413,7 +413,7 @@
       "category": "Delivery",
       "status": "operational",
       "uptime_90d": 98.89,
-      "last_check": "2026-12-31T20:06:32Z",
+      "last_check": "2027-01-01T00:19:05Z",
       "history": [
         "operational",
         "operational",
@@ -451,8 +451,8 @@
         "operational",
         "operational",
         "operational",
-        "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -514,10 +514,9 @@
       "description": "The AI assistant retrieves its knowledge base and replies.",
       "category": "AI",
       "status": "operational",
-      "uptime_90d": 94.44,
+      "uptime_90d": 95.51,
       "last_check": "2026-12-31T23:19:31Z",
       "history": [
-        "down",
         "operational",
         "operational",
         "operational",
@@ -606,7 +605,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ]
     },
     {
@@ -642,7 +642,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -707,7 +706,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ],
       "fail_streak": 0
     },
@@ -717,10 +717,9 @@
       "description": "Telegram messages reach Minimo's AI bot.",
       "category": "AI",
       "status": "operational",
-      "uptime_90d": 98.46,
-      "last_check": "2026-12-31T23:48:56Z",
+      "uptime_90d": 98.48,
+      "last_check": "2027-01-01T00:19:05Z",
       "history": [
-        null,
         null,
         null,
         null,
@@ -754,6 +753,7 @@
         "operational",
         "operational",
         "down",
+        "operational",
         "operational",
         "operational",
         "operational",
@@ -819,10 +819,9 @@
       "description": "Slack events reach Minimo's AI app.",
       "category": "AI",
       "status": "operational",
-      "uptime_90d": 98.46,
-      "last_check": "2026-12-31T23:48:56Z",
+      "uptime_90d": 98.48,
+      "last_check": "2027-01-01T00:19:05Z",
       "history": [
-        null,
         null,
         null,
         null,
@@ -911,6 +910,7 @@
         "operational",
         "operational",
         "operational",
+        "operational",
         "operational"
       ]
     },
@@ -956,7 +956,6 @@
         null,
         null,
         null,
-        null,
         "operational",
         "operational",
         "operational",
@@ -1012,7 +1011,8 @@
         "operational",
         "operational",
         "operational",
-        "operational"
+        "operational",
+        null
       ],
       "fail_streak": 0
     }
